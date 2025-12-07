@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sunrise Cafe — Local Restaurant</title>
+  <meta name="description" content="Sunrise Cafe - Cozy local restaurant. Menu, opening hours, online booking and contact." />
+  <style>
+    /* MOBILE-FIRST RESPONSIVE SITE for a Local Business (Restaurant)
+       - Uses Flexbox & Grid
+       - Accessible nav with hamburger
+       - Contact form with client-side validation
+       - CSS variables for easy theming
+    */
+    :root{
+      --bg:#fff; --muted:#6b7280; --accent:#ef4444; --accent-2:#f97316; --card:#fff; --glass:rgba(2,6,23,0.04);
+      --maxwidth:1100px; --radius:12px; --gap:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#fff,#fff); color:#0f172a; line-height:1.45}
+    a{color:var(--accent)}
+    .container{width:calc(100% - 32px); max-width:var(--maxwidth); margin:0 auto}
+
+    /* Header / Nav */
+    header{background:linear-gradient(90deg,#fff 0%, #fff 100%); position:sticky; top:0; z-index:40; backdrop-filter:saturate(120%) blur(6px); border-bottom:1px solid #f1f5f9}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{height:46px; width:46px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:grid; place-items:center; color:white; font-weight:700}
+    nav ul{list-style:none; padding:0; margin:0; display:flex; gap:12px}
+    nav a{display:block; padding:8px 10px; border-radius:8px}
+    .cta{background:var(--accent); color:white; padding:8px 12px; border-radius:8px}
+    .menu-toggle{display:flex; align-items:center; gap:8px; background:transparent; border:0; padding:8px; cursor:pointer}
+    /* Mobile menu */
+    .mobile-nav{display:none}
+
+    /* Hero */
+    .hero{padding:20px 0 12px}
+    .hero-grid{display:grid; grid-template-columns:1fr; gap:16px; align-items:center}
+    .hero-card{background:var(--card); padding:16px; border-radius:var(--radius); box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+    .hero h1{margin:0 0 8px; font-size:1.4rem}
+    .hero p{margin:0 0 12px; color:var(--muted)}
+    .actions{display:flex; gap:8px; flex-wrap:wrap}
+
+    /* Sections */
+    section{padding:18px 0}
+    .cards{display:grid; gap:12px}
+    .card{background:var(--card); padding:12px; border-radius:10px; box-shadow:0 2px 8px rgba(2,6,23,0.04)}
+
+    /* Menu grid */
+    .menu-grid{display:grid; grid-template-columns:1fr; gap:12px}
+    .menu-item{display:flex; gap:12px; align-items:center}
+    .dish-thumb{width:72px; height:72px; border-radius:8px; background:#f8fafc; display:grid; place-items:center}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+    .gallery img{width:100%; height:160px; object-fit:cover; border-radius:8px}
+
+    /* Contact */
+    .contact-grid{display:grid; gap:12px}
+    .form-row{display:flex; gap:8px; flex-direction:column}
+    input, textarea{width:100%; padding:10px; border-radius:8px; border:1px solid #e6eef8}
+    .muted{color:var(--muted); font-size:0.95rem}
+    .small{font-size:0.9rem}
+
+    footer{border-top:1px solid #f1f5f9; padding:20px 0 40px; color:var(--muted)}
+
+    /* Desktop (tablet and up) */
+    @media (min-width:640px){
+      .hero-grid{grid-template-columns: 1fr 380px}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+      nav ul{display:flex}
+      .mobile-nav{display:none}
+    }
+    @media (min-width:1024px){
+      .container{width:calc(100% - 96px)}
+      .hero h1{font-size:2rem}
+      .gallery img{height:220px}
+      nav ul{gap:16px}
+    }
+
+    /* Large screens */
+    @media (min-width:1200px){
+      .hero-grid{grid-template-columns: 1fr 420px}
+      .menu-grid{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Small screens: show mobile nav */
+    @media (max-width:639px){
+      nav ul{display:none}
+      .mobile-nav{display:block}
+      .gallery img{height:140px}
+    }
+
+    /* Utilities */
+    .flex{display:flex}
+    .center{align-items:center}
+    .space-between{justify-content:space-between}
+    .badge{background:#fff7ed;color:var(--accent-2); padding:6px 8px;border-radius:999px;font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden>SC</div>
+        <div>
+          <div style="font-weight:700">Sunrise Cafe</div>
+          <div class="muted small">Open: 8:00 AM — 10:00 PM</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="menu-toggle mobile-nav" id="menuBtn" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+        <ul id="mainNav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex center" style="gap:8px">
+        <a href="#contact" class="cta">Book a Table</a>
+      </div>
+    </div>
+
+    <!-- Mobile expandable nav panel -->
+    <div id="mobilePanel" style="display:none; background:linear-gradient(180deg, #fff, #fff); border-top:1px solid #f1f5f9">
+      <div class="container" style="padding:12px 0">
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:6px">
+              <div>
+                <h1>Welcome to Sunrise Cafe</h1>
+                <p class="muted">A cozy place for breakfast, coffee, and comfort food. Fresh ingredients, local flavors.</p>
+                <div class="actions">
+                  <a class="cta" href="#menu">View Menu</a>
+                  <a class="badge" href="#contact">Reserve</a>
+                </div>
+              </div>
+              <div class="small muted">Rated 4.7 ★</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div class="small muted">Today’s special</div>
+              <div style="margin-top:6px; font-weight:700">Masala Omelette with sourdough & house-chutney — ₹199</div>
+            </div>
+          </div>
+
+          <aside class="card hero-card">
+            <div style="font-weight:700; margin-bottom:8px">Opening Hours</div>
+            <div class="muted small">Mon–Sun: 8:00 AM — 10:00 PM</div>
+            <hr style="margin:12px 0; border:none; border-top:1px solid #f1f5f9" />
+            <div style="display:flex; gap:8px; flex-direction:column">
+              <div class="small"><strong>Phone:</strong> <a href="tel:+911234567890">+91 12345 67890</a></div>
+              <div class="small"><strong>Address:</strong> 12 Market Lane, Your City</div>
+              <a href="#contact" class="cta">Contact Us</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Menu -->
+      <section id="menu">
+        <h2 style="margin:0 0 8px">Our Menu</h2>
+        <p class="muted" style="margin:0 0 12px">Freshly prepared — breakfast, snacks, and beverages.</p>
+        <div class="menu-grid">
+          <div class="card">
+            <h3 style="margin-top:0">Breakfast</h3>
+            <div class="menu-item">
+              <div class="dish-thumb">🥚</div>
+              <div>
+                <div style="font-weight:700">Masala Omelette — ₹199</div>
+                <div class="muted small">Spiced omelette with herbs, served with sourdough.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="dish-thumb">🥞</div>
+              <div>
+                <div style="font-weight:700">Blueberry Pancakes — ₹249</div>
+                <div class="muted small">Stack of pancakes, maple syrup.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">Snacks</h3>
+            <div class="menu-item">
+              <div class="dish-thumb">🍔</div>
+              <div>
+                <div style="font-weight:700">Veggie Burger — ₹299</div>
+                <div class="muted small">House-patty, lettuce, tomato, secret sauce.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="dish-thumb">🍟</div>
+              <div>
+                <div style="font-weight:700">Crispy Fries — ₹129</div>
+                <div class="muted small">Seasoned fries with aioli.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">Beverages</h3>
+            <div class="menu-item">
+              <div class="dish-thumb">☕</div>
+              <div>
+                <div style="font-weight:700">Cappuccino — ₹129</div>
+                <div class="muted small">Single-origin espresso, steamed milk.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="dish-thumb">🧃</div>
+              <div>
+                <div style="font-weight:700">Fresh Juice — ₹99</div>
+                <div class="muted small">Seasonal fruits, no sugar added.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="gallery">
+        <h2 style="margin:0 0 8px">Gallery</h2>
+        <p class="muted" style="margin:0 0 12px">A few photos from our cafe.</p>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000&q=80&auto=format&fit=crop&s=1" alt="Cafe interior 1" />
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1000&q=80&auto=format&fit=crop&s=2" alt="Brunch plate" />
+          <img src="https://images.unsplash.com/photo-1521305916504-4a1121188589?w=1000&q=80&auto=format&fit=crop&s=3" alt="Coffee cup" />
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about">
+        <h2 style="margin:0 0 8px">About Us</h2>
+        <p class="muted" style="margin:0 0 12px">Sunrise Cafe started as a small family-run place focused on fresh ingredients and friendly service.</p>
+        <div class="cards" style="grid-template-columns:1fr; display:grid">
+          <div class="card">
+            <h3 style="margin-top:0">Our Promise</h3>
+            <p class="muted">We source locally where possible, minimize waste, and keep flavors honest.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Catering & Events</h3>
+            <p class="muted">Ask us about small event catering and private bookings.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2 style="margin:0 0 8px">Contact & Booking</h2>
+        <p class="muted" style="margin:0 0 12px">Send us a message or reserve a table — we’ll get back shortly.</p>
+        <div class="contact-grid" style="grid-template-columns:1fr; display:grid">
+          <form id="contactForm" class="card" novalidate>
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required minlength="2" placeholder="Your name" />
+            </div>
+            <div class="form-row">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required pattern="^[0-9 +()-]{7,20}$" placeholder="e.g. +91 98765 43210" />
+            </div>
+            <div class="form-row">
+              <label for="message">Message / Booking details</label>
+              <textarea id="message" name="message" rows="4" placeholder="Date, time, party size..."></textarea>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; margin-top:8px">
+              <button class="cta" type="submit">Send Message</button>
+              <div id="formStatus" class="muted small" aria-live="polite"></div>
+            </div>
+          </form>
+
+          <aside class="card small muted">
+            <div><strong>Address</strong></div>
+            <div>12 Market Lane, Your City</div>
+            <div style="margin-top:8px"><strong>Phone</strong></div>
+            <div><a href="tel:+911234567890">+91 12345 67890</a></div>
+            <div style="margin-top:8px"><strong>Find us</strong></div>
+            <div class="muted small">Map placeholder — replace with Google Maps iframe or embed.</div>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <div class="muted small">© <span id="year"></span> Sunrise Cafe — All rights reserved</div>
+      <div class="muted small">Made with ❤️ — Local Business Template</div>
+    </div>
+  </footer>
+
+  <script>
+    // Small JS: mobile nav toggle + contact form validation + small accessibility helpers
+    document.getElementById('year').textContent = new Date().getFullYear()
+
+    const menuBtn = document.getElementById('menuBtn')
+    const mobilePanel = document.getElementById('mobilePanel')
+    if(menuBtn){
+      menuBtn.addEventListener('click', () => {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true'
+        menuBtn.setAttribute('aria-expanded', String(!expanded))
+        mobilePanel.style.display = expanded ? 'none' : 'block'
+        if(!expanded) mobilePanel.querySelector('a')?.focus()
+      })
+    }
+
+    // Simple contact form behaviour (client-side only)
+    const contactForm = document.getElementById('contactForm')
+    const formStatus = document.getElementById('formStatus')
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault()
+      formStatus.textContent = ''
+      // built-in validation
+      if(!contactForm.reportValidity()) return
+      // collect data
+      const data = {
+        name: contactForm.name.value.trim(),
+        phone: contactForm.phone.value.trim(),
+        message: contactForm.message.value.trim()
+      }
+      // simulate sending (replace with real endpoint)
+      formStatus.textContent = 'Sending...'
+      setTimeout(() => {
+        formStatus.textContent = 'Message sent — we will contact you soon.'
+        contactForm.reset()
+      }, 900)
+    })
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href')
+        if(href === '#') return
+        if(href.startsWith('#')){
+          e.preventDefault()
+          const target = document.querySelector(href)
+          if(target) target.scrollIntoView({behavior:'smooth', block:'start'})
+        }
+      })
+    })
+
+    // Accessibility: close mobile panel with Escape
+    window.addEventListener('keydown', e => {
+      if(e.key === 'Escape'){
+        mobilePanel.style.display = 'none'
+        menuBtn?.setAttribute('aria-expanded','false')
+      }
+    })
+  </script>
+</body>
+</html>
